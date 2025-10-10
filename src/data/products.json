@@ -1,7 +1,7 @@
 [
   {
-    "productImg": "/src/assets/products/product_4.jpg",
-    "overlayImg": "/src/assets/products/product_4_rbg.png",
+    "productImg": "/products/product_4.jpg",
+    "overlayImg": "/products/product_4_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
@@ -13,8 +13,8 @@
     "description": "Aromas cítricos con notas de cuero y maderas."
   },
   {
-    "productImg": "/src/assets/products/product_2.jpg",
-    "overlayImg": "/src/assets/products/product_2_rbg.png",
+    "productImg": "/products/product_2.jpg",
+    "overlayImg": "/products/product_2_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
@@ -26,8 +26,8 @@
     "description": "Perfil elegante y envolvente, ideal para la noche."
   },
   {
-    "productImg": "/src/assets/products/product_1.jpg",
-    "overlayImg": "/src/assets/products/product_1_rbg.png",
+    "productImg": "/products/product_1.jpg",
+    "overlayImg": "/products/product_1_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
@@ -39,8 +39,8 @@
     "description": "Intensidad y carácter con fondo amaderado."
   },
   {
-    "productImg": "/src/assets/products/product_4.jpg",
-    "overlayImg": "/src/assets/products/product_4_rbg.png",
+    "productImg": "/products/product_4.jpg",
+    "overlayImg": "/products/product_4_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
@@ -52,8 +52,8 @@
     "description": "Aromas cítricos con notas de cuero y maderas."
   },
   {
-    "productImg": "/src/assets/products/product_2.jpg",
-    "overlayImg": "/src/assets/products/product_2_rbg.png",
+    "productImg": "/products/product_2.jpg",
+    "overlayImg": "/products/product_2_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
@@ -65,8 +65,8 @@
     "description": "Perfil elegante y envolvente, ideal para la noche."
   },
   {
-    "productImg": "/src/assets/products/product_1.jpg",
-    "overlayImg": "/src/assets/products/product_1_rbg.png",
+    "productImg": "/products/product_1.jpg",
+    "overlayImg": "/products/product_1_rbg.png",
     "title": "AMARADO",
     "subtitle": "ELEGANTE",
     "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],

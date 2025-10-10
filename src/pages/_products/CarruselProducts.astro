@@ -62,6 +62,7 @@ const products = await fetchProducts();
     const items = Array.from(carousel.querySelectorAll(".carousel-item"));
     if (!items.length) return;
 
+    // Estado visual por defecto
     items.forEach((el) => {
       el.classList.add("transition", "duration-300", "ease-out", "opacity-50", "scale-90");
     });
@@ -79,7 +80,17 @@ const products = await fetchProducts();
       return bestIndex;
     };
 
-    const applySelection = (index) => {
+    // Centrar sin usar scrollIntoView (evita saltos de página)
+    const centerToIndex = (index, smooth = true) => {
+      const target = items[index];
+      if (!target) return;
+      const targetCenter = target.offsetLeft + target.offsetWidth / 2;
+      const left = targetCenter - carousel.clientWidth / 2;
+      carousel.scrollTo({ left, behavior: smooth ? "smooth" : "auto" });
+    };
+
+    // Selección con opción de no desplazar (para el primer render)
+    const applySelection = (index, opts = { scroll: true, smooth: true }) => {
       items.forEach((el, i) => {
         if (i === index) {
           el.classList.remove("opacity-50", "scale-90");
@@ -91,19 +102,22 @@ const products = await fetchProducts();
           el.setAttribute("aria-selected", "false");
         }
       });
-      items[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      if (opts.scroll) centerToIndex(index, opts.smooth);
     };
 
+    // Inicializa SIN desplazar la página
     let selected = getClosestToCenter();
+    applySelection(selected, { scroll: false });
+
+    // Mantiene tu API actual para los botones
     window.scrollCarousel = function (direction) {
       const current = getClosestToCenter();
       selected = clamp(current + direction, 0, items.length - 1);
-      applySelection(selected);
+      applySelection(selected, { scroll: true, smooth: true });
     };
 
-    applySelection(selected);
-
-    window.addEventListener("resize", () => applySelection(selected));
+    // Recentrar al redimensionar sin animación
+    window.addEventListener("resize", () => applySelection(selected, { scroll: true, smooth: false }));
 
     // Ratón: rueda vertical -> scroll horizontal
     carousel.addEventListener("wheel", (e) => {
@@ -114,7 +128,12 @@ const products = await fetchProducts();
     }, { passive: false });
 
     // Autosnap al soltar
-    const doSnap = () => applySelection(getClosestToCenter());
+    const doSnap = () => {
+      const idx = getClosestToCenter();
+      selected = idx;
+      applySelection(idx, { scroll: true, smooth: true });
+    };
+
     if ("onscrollend" in window) {
       carousel.addEventListener("scrollend", doSnap);
     } else {
