@@ -6,7 +6,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+        "start": "pnpm dlx serve -s dist -l $PORT"
+
   },
   "engines": {
     "node": ">=20"
