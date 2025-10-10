@@ -1,0 +1,175 @@
+---
+const iconLogo = "src/assets/icons/fragance.png";
+const arrowImage = "src/assets/icons/image.png";
+const product_1 = "src/assets/products/product_1.jpg";
+const product_1_rbg = "src/assets/products/product_1_rbg.png";
+const product_2 = "src/assets/products/product_2.jpg";
+const product_2_rbg = "src/assets/products/product_2_rbg.png";
+const product_3 = "src/assets/products/product_3.jpg";
+const product_3_rbg = "src/assets/products/product_3_rbg.png";
+---
+
+<section class="w-full">
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-10 md:px-8">
+    <!-- Wrapper responsive: en móvil apila texto arriba y galería abajo -->
+    <div class="flex flex-col md:flex-row items-stretch md:items-center gap-10 md:gap-10 py-6 md:py-8 lg:py-10 min-h-[60svh]">
+
+      <!-- Texto de introducción -->
+      <section class="w-full md:w-[40%] flex flex-col items-start md:items-end justify-center text-right">
+        <div class="w-full md:w-auto md:max-w-[32rem]">
+          <h3 class="font-text-banner font-bold text-white leading-tight
+                     text-5xl sm:text-5xl md:text-5xl lg:text-6xl">
+            Explora
+          </h3>
+          <h3 class="font-text-banner font-bold text-color-semi-ligth leading-tight
+                     text-4xl sm:text-4xl md:text-5xl lg:text-6xl">
+            Los Últimos
+          </h3>
+          <h3 class="font-text-banner font-bold text-white leading-tight
+                     text-5xl sm:text-4xl md:text-5xl lg:text-6xl">
+            Productos
+          </h3>
+
+          <div class="h-4 sm:h-6 md:h-8"></div>
+
+          <p class="font-text-option text-white/90 text-base sm:text-lg md:text-xl leading-relaxed md:pl-14 lg:pl-24">
+            Los mejores productos los encontrarás aquí. Explora la variedad de perfumes que tenemos a tu disposición.
+          </p>
+
+          <div class="h-4 sm:h-6 md:h-8"></div>
+
+          <a href="#recomendaciones" class="inline-flex items-center gap-3 group cursor-pointer transition-transform duration-300 hover:translate-x-1.5">
+            <h2 class="text-white font-text-stack
+                       text-lg sm:text-xl md:text-2xl">
+              Expplora Nuestras Recomendaciones
+            </h2>
+            <img src={arrowImage} alt="Ir a productos" class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8" loading="lazy" />
+            <img
+              src={iconLogo}
+              alt="Logo Alanis"
+              class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              loading="lazy"
+            />
+          </a>
+        </div>
+      </section>
+
+      <!-- Galería de productos -->
+      <section class="w-full md:w-1/2">
+        <!-- En móvil, una columna; en md+, grid 3 cols con la card grande ocupando 2 columnas y 2 filas -->
+        <div class="grid gap-3 sm:gap-4 md:gap-5
+                    grid-cols-1 md:grid-cols-3
+                    grid-rows-[auto] md:grid-rows-2
+                    h-auto md:h-[65svh]">
+          <!-- Card grande (izquierda) -->
+          <div class="relative overflow-hidden rounded-3xl md:rounded-l-4xl shadow-lg group cursor-pointer
+                      h-[56svh] sm:h-[60svh] md:h-auto
+                      md:col-span-2 md:row-span-2">
+            <img
+              src={product_1}
+              alt="Producto destacado"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={product_1_rbg}
+              alt="Overlay producto destacado"
+              class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 z-50 pt-5"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-black/35 z-20"></div>
+
+            <div class="absolute bottom-4 left-4 right-4 z-30 flex flex-col gap-3 text-white">
+              <h3 class="text-base sm:text-lg font-semibold font-text-logo bg-color-w600 rounded-xl w-max px-3 sm:px-4 py-1.5 sm:py-2 transition-all duration-500 group-hover:opacity-0">
+                Nombre del Producto
+              </h3>
+              <div class="flex flex-wrap gap-3 sm:gap-4 items-center opacity-0 translate-y-3 sm:translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <button
+                  class="cursor-pointer text-sm sm:text-base font-semibold font-text-option px-3 sm:px-4 py-1.5 sm:py-2 bg-color-w600 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  type="button"
+                  aria-label="Ver detalles del producto"
+                >
+                  Ver los Detalles...
+                </button>
+                <img src={arrowImage} alt="" class="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="relative overflow-hidden rounded-3xl md:rounded-tr-4xl shadow-lg group cursor-pointer h-[28svh] md:h-auto">
+            <img
+              src={product_2}
+              alt="Producto 2"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={product_2_rbg}
+              alt="Overlay producto 2"
+              class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 z-50 pt-5"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-black/45 z-20"></div>
+
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-30 flex flex-col gap-2 sm:gap-3 text-white">
+              <h3 class="text-base font-semibold font-text-logo bg-color-w600 rounded-xl w-max px-3 py-1.5 transition-all duration-500 group-hover:opacity-0">
+                Nombre del Producto
+              </h3>
+              <div class="flex gap-3 items-center opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <button
+                  class="cursor-pointer text-sm font-semibold font-text-option px-3 py-1.5 bg-color-w600 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  type="button"
+                  aria-label="Ver detalles del producto 2"
+                >
+                  Ver los Detalles...
+                </button>
+                <img src={arrowImage} alt="" class="h-6 w-6 sm:h-7 sm:w-7" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="relative overflow-hidden rounded-3xl md:rounded-br-4xl shadow-lg group cursor-pointer h-[28svh] md:h-auto">
+            <img
+              src={product_3}
+              alt="Producto 3"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              src={product_3_rbg}
+              alt="Overlay producto 3"
+              class="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110 z-50 pt-10"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="absolute inset-0 bg-black/45 z-20"></div>
+
+            <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-30 flex flex-col gap-2 sm:gap-3 text-white">
+              <h3 class="text-base font-semibold font-text-logo bg-color-w600 rounded-xl w-max px-3 py-1.5 transition-all duration-500 group-hover:opacity-0">
+                Nombre del Producto
+              </h3>
+              <div class="flex gap-3 items-center opacity-0 translate-y-3 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                <button
+                  class="cursor-pointer text-sm font-semibold font-text-option px-3 py-1.5 bg-color-w600 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  type="button"
+                  aria-label="Ver detalles del producto 3"
+                >
+                  Ver los Detalles...
+                </button>
+                <img src={arrowImage} alt="" class="h-6 w-6 sm:h-7 sm:w-7" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

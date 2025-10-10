@@ -1,0 +1,174 @@
+---
+import ProductCard from "../pages/_products/CardProduct.astro";
+import { getAllProducts, type Product } from "../services/productService";
+
+const products: Product[] = await getAllProducts();
+---
+
+<section
+  class="w-full bg-color-semi-ligth bg-gradient-to-br from-color-semi-ligth via-color-w200/100 via-40% to-color-w400/80 to-70%"
+  aria-labelledby="latest-products-title"
+>
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 pt-8 sm:pt-12">
+    <h2
+      id="latest-products-title"
+      class="text-3xl sm:text-4xl md:text-5xl text-color-w600 font-text-stack text-center"
+    >
+      ULTIMOS PRODUCTOS:
+    </h2>
+
+    <div class="mt-4 sm:mt-6 md:mt-8 flex flex-col gap-3 sm:gap-4">
+      <!-- Buscador (igual que antes) -->
+      <form id="product-search-form" class="flex items-center gap-2 sm:gap-3 justify-center">
+        <div class="relative w-full max-w-xl">
+          <input
+            id="product-search-input"
+            class="w-full rounded-2xl bg-white/90 text-color-w600 placeholder:text-color-w300 px-4 py-2 sm:py-3 pr-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-color-w600"
+            type="search"
+            placeholder="Buscar por nombre o código..."
+            list="product-suggestions"
+            autocomplete="off"
+            aria-label="Buscar producto"
+          />
+          <datalist id="product-suggestions">
+            {products.map((p) => (
+              <option value={p.productName}>{p.productName}</option>
+            ))}
+            {products.map((p) => (
+              <option value={p.code}>{p.code}</option>
+            ))}
+          </datalist>
+          <svg
+            class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-color-w600/70"
+            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2" aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M10 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
+          </svg>
+        </div>
+        <button
+          type="submit"
+          class="rounded-2xl bg-color-w200 text-color-w600 font-bold px-4 sm:px-5 py-2 sm:py-3 hover:brightness-105 transition"
+        >
+          Buscar
+        </button>
+      </form>
+
+      <!-- Contenedor de scroll -->
+      <div class="relative">
+
+        <div
+          id="latest-scroll"
+          class="mt-4 sm:mt-6 flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 touch-pan-x
+                 [-ms-overflow-style:none] [scrollbar-width:none]"
+          aria-label="Carrusel de productos"
+        >
+          {products.map((p, idx) => (
+            <div
+              class="snap-center"
+              data-index={idx}
+              data-name={p.productName}
+              data-code={p.code}
+            >
+              <ProductCard product={p} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="h-10 sm:h-20"></div>
+</section>
+
+<script is:inline>
+  (() => {
+    const scroller = document.getElementById("latest-scroll");
+    const form = document.getElementById("product-search-form");
+    const input = document.getElementById("product-search-input");
+
+    if (!scroller || !form || !input) return;
+
+    const items = Array.from(scroller.children);
+
+    function scrollToIndex(index) {
+      if (index < 0 || index >= items.length) return;
+      const el = items[index];
+      el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+      // efecto de enfoque temporal
+      el.classList.add("ring-4", "ring-color-w200", "rounded-3xl");
+      setTimeout(() => el.classList.remove("ring-4", "ring-color-w200", "rounded-3xl"), 900);
+    }
+
+    function findIndexClientSide(q) {
+      const query = q.trim().toLowerCase();
+      if (!query) return -1;
+
+      return items.findIndex((el) => {
+        const name = (el.dataset.name || "").toLowerCase();
+        const code = (el.dataset.code || "").toLowerCase();
+        return name.includes(query) || code.includes(query);
+      });
+    }
+
+    // Submit del buscador
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = input.value;
+      const idx = findIndexClientSide(q);
+      if (idx >= 0) {
+        scrollToIndex(idx);
+      } else {
+        input.classList.add("ring-2", "ring-red-400");
+        setTimeout(() => input.classList.remove("ring-2", "ring-red-400"), 600);
+      }
+    });
+
+    // Rueda vertical -> scroll horizontal (mejora UX en PC con ratón)
+    scroller.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          scroller.scrollLeft += e.deltaY;
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    // Auto-centrar el item más cercano tras terminar de scrollear
+    const doSnap = () => {
+      const center = scroller.scrollLeft + scroller.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      items.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        const elCenter = rect.left + rect.width / 2 + scroller.scrollLeft - scroller.getBoundingClientRect().left;
+        const d = Math.abs(elCenter - center);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      });
+      scrollToIndex(best);
+    };
+
+    if ("onscrollend" in window) {
+      scroller.addEventListener("scrollend", doSnap);
+    } else {
+      let t;
+      scroller.addEventListener(
+        "scroll",
+        () => {
+          clearTimeout(t);
+          t = setTimeout(doSnap, 220);
+        },
+        { passive: true }
+      );
+    }
+  })();
+</script>
+
+<style is:global>
+#latest-scroll::-webkit-scrollbar { display: none; }
+</style>

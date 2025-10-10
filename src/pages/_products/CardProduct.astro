@@ -1,0 +1,70 @@
+---
+import type { Product } from "../../services/productService";
+
+type FlatProps = {
+  image: string;
+  name: string;
+  description?: string;
+  price: string | number;
+  product?: never;
+};
+type WrappedProps = { product: Product };
+type Props = FlatProps | WrappedProps;
+
+const props = Astro.props as Props;
+
+let image: string;
+let name: string;
+let description: string;
+let price: string | number;
+
+if ("product" in props) {
+  const p = props.product as Product;
+  image = p.productImg;
+  name = p.productName || `${p.title} ${p.subtitle}`.trim();
+  // Si no hay description en JSON, generamos una breve a partir de notes
+  description = p.description ?? (p.notes?.slice(0, 3).join(" • ") || "");
+  price = `${p.price} ${p.currency ?? "Bs"}`;
+} else {
+  image = props.image;
+  name = props.name;
+  description = props.description ?? "";
+  price = props.price;
+}
+---
+
+<div
+  class="shrink-0 group transition-transform duration-300 hover:scale-[1.03]
+         w-[70vw] sm:w-[40vw] md:w-[25vw] lg:w-[25vw] xl:w-[16vw]"
+  role="article"
+  aria-label={name}
+  tabindex="0"
+>
+  <div class="rounded-3xl overflow-hidden drop-shadow-c-w100 bg-white/5 ">
+    <div class="relative aspect-[4/5]">
+      <img
+        src={image}
+        alt={name}
+        class="w-full h-full object-cover transition-transform duration-500 rounded-t-3xl opacity-95 group-hover:scale-[1.04]"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="bg-white rounded-b-3xl">
+      <h2 class="text-center font-text-logo text-xl sm:text-2xl text-color-w600 py-3 sm:py-4 font-bold">
+        {name}
+      </h2>
+      {description && (
+        <p class="text-center text-xs sm:text-sm text-color-w300 px-4 line-clamp-2">
+          {description}
+        </p>
+      )}
+      <div class="py-2 sm:py-3"></div>
+      <h3
+        class="text-center text-2xl sm:text-3xl text-color-w300 font-bold font-text-banner pb-4"
+      >
+        {price}
+      </h3>
+    </div>
+  </div>
+</div>

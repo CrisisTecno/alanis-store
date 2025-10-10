@@ -1,11 +1,146 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import LatestProducts from "../components/LatestProducts.astro";
+import Welcome from "../components/Welcome.astro";
+import Layout from "../layouts/Layout.astro";
+import ExploreProducts from "./_header/ExploreProducts.astro";
+import Header from "./_header/Header.astro";
+import CardProduct from "./_products/CardProduct.astro";
+import CarruselProducts from "./_products/CarruselProducts.astro";
+import ProductDetails from "./_products/ProductDetails.astro";
+const iconLogo = "src/assets/icons/fragance.png";
+const arrowImage = "src/assets/icons/image.png";
+const searchIcon = "src/assets/icons/search.png";
+const product_1 = "src/assets/products/product_1.jpg";
+const product_2 = "src/assets/products/product_2.jpg";
+const product_3 = "src/assets/products/product_3.jpg";
+const product_4 = "src/assets/products/product_4.jpg";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const product_1_rbg = "src/assets/products/product_1_rbg.png";
+const product_2_rbg = "src/assets/products/product_2_rbg.png";
+const product_3_rbg = "src/assets/products/product_3_rbg.png";
+const product_4_rbg = "src/assets/products/product_4_rbg.png";
 ---
 
 <Layout>
-	<Welcome />
+  <!-- <Welcome /> -->
+  <div class="text-mint-500 bg-color-w300">
+    <Header />
+    <main>
+      <div class="h-2 sm:h-20"></div>
+      <ExploreProducts />
+      <div class="h-20"></div>
+      <LatestProducts/>
+      
+      <!-- recomendaciones -->
+      <div  id="recomendaciones"></div>
+      <section
+        class="w-full bg-gradient-to-t from-color-w600 via-color-w500 via-50% to-color-w300 min-h-[100dvh] px-5 pt-20 flex flex-col items-center"
+      >
+        <h2 class="text-3xl md:text-5xl text-white font-text-stack text-center">
+          TE PRESENTAMOS 
+          NUESTRAS RECOMENDACIONES:
+        </h2>
+        <!-- search option  -->
+        <!-- <div class="w-full flex gap-5 items-center justify-center">
+          <input
+            type="search"
+            name="xd"
+            id=""
+            placeholder="Olor a Shampoo"
+            class="bg-white rounded-4xl w-1/2 h-10 text-bg-dark font-bold px-15 text-xl outline-0"
+          />
+          <div
+            class="w-10 h-10 flex items-center justify-center transition-all duration-200 ease-in-out group bg-white rounded-4xl hover:scale-110"
+          >
+            <img
+              src={searchIcon}
+              alt="Logo"
+              class="w-8 h-8 transition-all duration-200 ease-in-out group-hover:scale-110"
+            />
+          </div>
+        </div> -->
+        <!-- main content -->
+        <div class="h-5"></div>
+        <!-- <div
+          class="h-[65dvh] w-full flex overflow-x-scroll px-50 scrollbar-hide snap-x snap-mandatory scroll-smooth"
+        >
+          <div class="snap-center min-w-[35dvw]">
+            <ProductDetails
+              productImg={product_1}
+              overlayImg={product_1_rbg}
+              title="AMARADO"
+              subtitle="ELEGANTE"
+              notes={[
+                "Limón siliciado",
+                "Manzana cuero",
+                "Sándalo indio",
+                "Toscano negro",
+              ]}
+              code="10119"
+              productName="INEBRIANTE FOR HIM"
+              size="100 ml"
+              price={546}
+            />
+          </div>
+          <div class="snap-center min-w-[30dvw] scale-75 opacity-50">
+            <ProductDetails
+              productImg={product_4}
+              overlayImg={product_4_rbg}
+              title="AMARADO"
+              subtitle="ELEGANTE"
+              notes={[
+                "Limón siliciado",
+                "Manzana cuero",
+                "Sándalo indio",
+                "Toscano negro",
+              ]}
+              code="10119"
+              productName="INEBRIANTE FOR HIM"
+              size="100 ml"
+              price={546}
+            />
+          </div>
+          <div class="snap-center min-w-[50dvw] scale-75 opacity-50">
+            <ProductDetails
+              productImg={product_2}
+              overlayImg={product_2_rbg}
+              title="AMARADO"
+              subtitle="ELEGANTE"
+              notes={[
+                "Limón siliciado",
+                "Manzana cuero",
+                "Sándalo indio",
+                "Toscano negro",
+              ]}
+              code="10119"
+              productName="INEBRIANTE FOR HIM"
+              size="100 ml"
+              price={546}
+            />
+          </div>
+        </div> -->
+
+        <CarruselProducts />
+        <div class="h-15"></div>
+        <!-- <div class="h-[30dvh] flex gap-10">
+          <CardProduct
+            image={product_2}
+            name="NOMBRE DEL PRODUCTO"
+            description="Descripción breve del producto con detalles atractivos."
+            price={76.9}
+          />
+
+          <CardProduct
+            image={product_1}
+            name="Otro Producto"
+            description="Este es otro ejemplo con diferente descripción."
+            price={120}
+          />
+        </div> -->
+      </section>
+      <!-- <div class="h-20"></div> -->
+      <!-- <ExploreProducts /> -->
+      <!-- <ExploreProducts /> -->
+    </main>
+  </div>
 </Layout>

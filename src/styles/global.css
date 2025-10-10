@@ -1,1 +1,35 @@
+/* fonts */
+/* @import url('https://fonts.googleapis.com/css2?family=Mystery+Quest&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Luckiest+Guy&family=Mystery+Quest&family=Patrick+Hand&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+
+
+
+
+
+
 @import "tailwindcss";
+
+@theme {
+  --color-mint-500: oklch(0.72 0.11 178);
+  --color-bg-dark: oklch(0.414 0.171 265.8);
+  --color-color-semi-ligth: oklch(0.896 0.076 196.6);
+  --color-color-w200: oklch(0.817 0.125 225.9);
+  --color-color-w300: oklch(0.452 0.177 262.2);
+  --color-color-w400: oklch(0.704 0.154 236.5);
+  --color-color-w500: oklch(0.414 0.171 265.8);
+  --color-color-w600: oklch(0.322 0.123 265.3);
+
+/* #7b95e6 7b95e6 254cc7 */
+  --font-text-logo: "Mystery Quest", system-ui;
+  --font-text-option: "Patrick Hand", cursive;
+  --font-text-buttom: "Sour Gummy", sans-serif;
+  --font-text-banner:  "Luckiest Guy", cursive;
+  --font-text-stack:  "Caveat Brush", cursive;
+
+
+  --drop-shadow-c-w200: 15px 15px 15px rgba(9, 33, 108, 1);
+  --drop-shadow-c-w300: 30px 30px 20px rgba(9, 33, 108, 1);
+  --drop-shadow-c-w100: 5px 5px 5px rgba(3, 82, 178, 1);
+}

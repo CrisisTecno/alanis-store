@@ -1,0 +1,58 @@
+---
+// Props opcionales
+const iconLogo = "src/assets/icons/fragance.png";
+---
+
+<header class="sticky top-0 z-[100] w-full bg-gradient-to-t from-color-w300 via-color-w500 via-40% to-color-w600 to-85% backdrop-blur">
+  <div class="mx-auto w-full max-w-7xl px-3 sm:px-4 md:px-6">
+    <div class="flex items-center justify-between gap-3 py-3 sm:py-4 md:py-5 md:grid md:grid-cols-3">
+      <!-- Navegación (oculta en móviles) -->
+      <nav
+        class="hidden md:flex md:items-center md:gap-8"
+        aria-label="Principal"
+      >
+        <a
+          href="#productos"
+          class="text-white bg-color-w600/70 px-4 py-2 rounded-xl font-text-option text-base transition-transform duration-300 ease-in hover:scale-110 hover:bg-color-w600"
+        >
+          Productos
+        </a>
+        <a
+          href="#explora"
+          class="text-white bg-color-w600/70 px-4 py-2 rounded-xl font-text-option text-base transition-transform duration-300 ease-in hover:scale-110 hover:bg-color-w600"
+        >
+          Explora
+        </a>
+      </nav>
+
+      <!-- Logo (centrado en md+, a la izquierda en móvil) -->
+      <div class="flex flex-col items-center md:items-center gap-1 sm:gap-2 group cursor-crosshair md:justify-center">
+        <img
+          src={iconLogo}
+          alt="Logo Alanis Store"
+          class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 transition-all duration-200 ease-in-out group-hover:scale-110"
+        />
+        <h1
+          class="hidden sm:block text-white text-xl md:text-3xl font-text-logo transition-all duration-200 ease-in group-hover:tracking-wide"
+        >
+          Alanis Store
+        </h1>
+      </div>
+
+      <!-- Botón de chat (siempre visible, alineado a la derecha) -->
+      <div class="flex justify-end">
+        <button
+          type="button"
+          aria-label="Abrir chat"
+          class="bg-color-w200 text-color-w600 font-bold font-text-buttom drop-shadow-xl
+                 rounded-3xl px-4 py-2 text-sm
+                 sm:px-6 sm:py-2 sm:text-base
+                 md:px-8 md:py-2
+                 transition-transform duration-300 ease-in hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+        >
+          Chatea con Nosotros
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

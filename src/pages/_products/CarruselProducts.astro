@@ -1,0 +1,132 @@
+---
+import ProductDetails from "./ProductDetails.astro";
+import { fetchProducts } from "../../services/productService";
+
+const products = await fetchProducts();
+---
+
+<div class="relative w-full">
+  <div
+    id="carousel"
+    class="min-h-[65dvh] w-full max-w-6xl mx-auto flex overflow-x-auto
+     px-0 md:px-10 snap-x snap-mandatory scroll-smooth touch-pan-x select-none
+           [-ms-overflow-style:none] [scrollbar-width:none]"
+    aria-label="Carrusel de productos"
+  >
+    {products.map((p, idx) => (
+      <div
+        class="carousel-item snap-center shrink-0
+               min-w-[100vw] sm:min-w-[78vw] md:min-w-[65vw] lg:min-w-[58vw] xl:min-w-[50vw]
+               px-0 md:px-4"
+        data-index={idx}
+      >
+        <ProductDetails
+          productImg={p.productImg}
+          overlayImg={p.overlayImg}
+          title={p.title}
+          subtitle={p.subtitle}
+          notes={p.notes}
+          code={p.code}
+          productName={p.productName}
+          size={p.size}
+          price={p.price}
+          currency={p.currency}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="absolute bottom--1 left-0 right-0 flex justify-center gap-4 md:gap-6">
+    <button
+      class="bg-white/20 text-white rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center hover:bg-white/40 transition"
+      onclick="scrollCarousel(-1)"
+      aria-label="Anterior"
+    >
+      ‹
+    </button>
+    <button
+      class="bg-white/20 text-white rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center hover:bg-white/40 transition"
+      onclick="scrollCarousel(1)"
+      aria-label="Siguiente"
+    >
+      ›
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function initCarousel() {
+    const carousel = document.getElementById("carousel");
+    if (!carousel) return;
+
+    const items = Array.from(carousel.querySelectorAll(".carousel-item"));
+    if (!items.length) return;
+
+    items.forEach((el) => {
+      el.classList.add("transition", "duration-300", "ease-out", "opacity-50", "scale-90");
+    });
+
+    const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+
+    const getClosestToCenter = () => {
+      const center = carousel.scrollLeft + carousel.clientWidth / 2;
+      let bestIndex = 0, bestDist = Infinity;
+      items.forEach((el, i) => {
+        const elCenter = el.offsetLeft + el.offsetWidth / 2;
+        const dist = Math.abs(elCenter - center);
+        if (dist < bestDist) { bestDist = dist; bestIndex = i; }
+      });
+      return bestIndex;
+    };
+
+    const applySelection = (index) => {
+      items.forEach((el, i) => {
+        if (i === index) {
+          el.classList.remove("opacity-50", "scale-90");
+          el.classList.add("opacity-100", "scale-100");
+          el.setAttribute("aria-selected", "true");
+        } else {
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-50", "scale-90");
+          el.setAttribute("aria-selected", "false");
+        }
+      });
+      items[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    };
+
+    let selected = getClosestToCenter();
+    window.scrollCarousel = function (direction) {
+      const current = getClosestToCenter();
+      selected = clamp(current + direction, 0, items.length - 1);
+      applySelection(selected);
+    };
+
+    applySelection(selected);
+
+    window.addEventListener("resize", () => applySelection(selected));
+
+    // Ratón: rueda vertical -> scroll horizontal
+    carousel.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        carousel.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Autosnap al soltar
+    const doSnap = () => applySelection(getClosestToCenter());
+    if ("onscrollend" in window) {
+      carousel.addEventListener("scrollend", doSnap);
+    } else {
+      let t;
+      carousel.addEventListener("scroll", () => {
+        clearTimeout(t);
+        t = setTimeout(doSnap, 220);
+      }, { passive: true });
+    }
+  })();
+</script>
+
+<style is:global>
+#carousel::-webkit-scrollbar { display: none; }
+</style>

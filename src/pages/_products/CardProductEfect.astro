@@ -1,0 +1,86 @@
+---
+import type { Product } from "../../services/productService";
+
+// Compatibilidad: acepta product: Product o las props planas previas
+type FlatProps = Product;
+type WrappedProps = { product: Product };
+type Props = FlatProps | WrappedProps;
+
+const props = Astro.props as Props;
+
+// Normalizamos para siempre trabajar con un objeto Product
+const product: Product = "product" in props ? (props as WrappedProps).product : (props as FlatProps);
+
+// Desestructuramos ya normalizado
+const {
+  productImg,
+  overlayImg,
+  title,
+  subtitle,
+  notes =[],
+  code,
+  productName,
+  size,
+  price,
+  currency = "Bs",
+} = product;
+---
+
+<!-- Contenedor responsive: en móvil apila, en md+ divide en dos columnas -->
+<div class="w-full h-full flex flex-col md:flex-row gap-6 md:gap-8 py-6 md:py-10 justify-center drop-shadow-c-w300">
+  <!-- Imagen principal -->
+  <div class="w-full md:w-1/2 relative overflow-hidden group px-4 md:px-6">
+    <img
+      src={productImg}
+      alt={productName}
+      class="w-full h-auto md:h-full object-cover rounded-3xl opacity-90 transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+    />
+
+    {overlayImg && (
+      <img
+        src={overlayImg}
+        alt={`${productName} overlay`}
+        class="absolute inset-0 w-full h-full object-cover opacity-0 transition-all ease-in duration-500 group-hover:opacity-100 group-hover:scale-110 z-20 pointer-events-none"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+  </div>
+
+  <!-- Información -->
+  <div class="w-full md:w-2/5 flex flex-col items-start justify-center px-4 md:px-0">
+    <h2 class="text-white font-text-stack text-xl md:text-2xl leading-snug">
+      {title} <br /> {subtitle}
+    </h2>
+
+    <!-- Notas / características -->
+    <ol class="font-text-buttom list-disc pl-5 text-white space-y-1 text-sm md:text-base mt-3 md:mt-4">
+      {notes.map((note) => (
+        <li>{note}</li>
+      ))}
+    </ol>
+
+    <div class="h-3 md:h-5"></div>
+
+    <!-- Código -->
+    <h3 class="font-text-option text-xl md:text-2xl text-white">{code}</h3>
+    <div class="w-16 md:w-20 bg-white h-[2px] my-2"></div>
+
+    <!-- Nombre -->
+    <h2 class="text-white text-3xl md:text-4xl font-text-logo">
+      {productName} <br /> EAU DE PARFUM
+    </h2>
+
+    <span class="text-xs md:text-sm font-serif text-white mt-1">{size}</span>
+
+    <!-- Precio -->
+    <div class="flex items-end gap-2 mt-3">
+      <span class="text-sm font-sans text-white">{currency}</span>
+      <p class="text-4xl md:text-6xl text-color-w200 font-bold font-text-banner leading-none py-2">
+        {price}
+      </p>
+    </div>
+  </div>
+</div>

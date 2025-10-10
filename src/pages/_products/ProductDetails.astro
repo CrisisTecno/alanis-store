@@ -1,0 +1,128 @@
+---
+interface Props {
+  productImg: string;
+  overlayImg?: string;
+  title: string;
+  subtitle: string;
+  notes: string[]; // Lista de características
+  code: string;
+  productName: string;
+  size: string;
+  price: number;
+  currency?: string;
+}
+
+const {
+  productImg,
+  overlayImg,
+  title,
+  subtitle,
+  notes,
+  code,
+  productName,
+  size,
+  price,
+  currency = "Bs",
+} = Astro.props as Props;
+---
+
+<!-- Mobile-first: info centrada y más grande; imagen debajo.
+     En md+: dos columnas con imagen a la derecha. -->
+<div
+  class="w-full h-full flex flex-col md:flex-row gap-6 md:gap-8 py-6 md:py-10 justify-center drop-shadow-c-w300"
+>
+  <!-- Información -->
+  <section
+    class="w-full md:w-[45%] flex flex-col items-center md:items-start justify-center px-4 md:px-0 text-center md:text-left"
+  >
+    <!-- Código, nombre, tamaño y precio -->
+    <div class="w-full max-w-[680px]">
+      <div
+        class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-3"
+      >
+        <div class="min-w-0">
+          <span
+            class="block text-white/90 font-text-option uppercase tracking-wide text-xl md:text-xl"
+          >
+            {code}
+          </span>
+          <h2
+            class="text-white font-text-logo leading-tight break-words
+                     text-4xl sm:text-5xl md:text-5xl"
+          >
+            {productName}
+          </h2>
+          <span class="text-2xl md:text-3xl font-serif text-white/80">
+            {size}
+          </span>
+          <div
+            class="flex items-start justify-center md:justify-start gap-1 md:gap-2"
+          >
+            <span class="text-xs md:text-sm font-sans text-white/90"
+              >{currency}</span
+            >
+            <p
+              class="text-5xl sm:text-5xl md:text-5xl text-color-w200 font-bold font-text-banner leading-none drop-shadow"
+            >
+              {price}
+            </p>
+          </div>
+        </div>
+        <div class="shrink-0"></div>
+      </div>
+
+      <!-- Familia/colección -->
+      <p class="mt-3 md:mt-4 text-white font-text-stack text-base md:text-lg">
+        {title}
+        <span class="opacity-80">· {subtitle}</span>
+      </p>
+
+      <!-- Notas como fila de “chips” con puntos, haciendo wrap -->
+      <ul
+        class="w-3/4 mx-auto mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 list-none"
+      >
+        {
+          notes.map((note, i) => (
+            <li
+              class="text-white font-text-option text-sm md:text-base break-words before:content-['*'] before:mr-2 before:text-white/60"
+            >
+              {note}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Imagen (debajo en móvil, a la derecha en md+) -->
+  <section
+    class="w-[75vw] md:w-[25vw] relative overflow-hidden group px-4 md:px-6 mx-auto"
+  >
+    <div class="relative w-full rounded-3xl overflow-hidden bg-white/5">
+      <img
+        src={productImg}
+        alt={productName}
+        class="block w-full rounded-3xl opacity-90 transition-transform duration-500 group-hover:scale-105
+               object-contain md:object-cover
+               aspect-[4/5] md:aspect-auto
+               max-h-[52vh] md:max-h-none"
+        loading="lazy"
+        decoding="async"
+      />
+
+      {
+        overlayImg && (
+          <img
+            src={overlayImg}
+            alt="Overlay"
+            class="pointer-events-none absolute inset-0 w-full h-full
+                 object-contain md:object-cover
+                 opacity-0 transition-all ease-in duration-500 group-hover:opacity-100 group-hover:scale-110 z-20"
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,80 @@
+[
+  {
+    "productImg": "/src/assets/products/product_4.jpg",
+    "overlayImg": "/src/assets/products/product_4_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10119",
+    "productName": "INEBRIANTE FOR HIM 2",
+    "size": "100 ml",
+    "price": 546,
+    "currency": "Bs",
+    "description": "Aromas cítricos con notas de cuero y maderas."
+  },
+  {
+    "productImg": "/src/assets/products/product_2.jpg",
+    "overlayImg": "/src/assets/products/product_2_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10120",
+    "productName": "INEBRIANTE FOR HER",
+    "size": "100 ml",
+    "price": 546,
+    "currency": "Bs",
+    "description": "Perfil elegante y envolvente, ideal para la noche."
+  },
+  {
+    "productImg": "/src/assets/products/product_1.jpg",
+    "overlayImg": "/src/assets/products/product_1_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10121",
+    "productName": "INEBRIANTE INTENSE",
+    "size": "100 ml",
+    "price": 599,
+    "currency": "Bs",
+    "description": "Intensidad y carácter con fondo amaderado."
+  },
+  {
+    "productImg": "/src/assets/products/product_4.jpg",
+    "overlayImg": "/src/assets/products/product_4_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10119",
+    "productName": "INEBRIANTE FOR HIM",
+    "size": "100 ml",
+    "price": 546,
+    "currency": "Bs",
+    "description": "Aromas cítricos con notas de cuero y maderas."
+  },
+  {
+    "productImg": "/src/assets/products/product_2.jpg",
+    "overlayImg": "/src/assets/products/product_2_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10120",
+    "productName": "INEBRIANTE FOR HER",
+    "size": "100 ml",
+    "price": 546,
+    "currency": "Bs",
+    "description": "Perfil elegante y envolvente, ideal para la noche."
+  },
+  {
+    "productImg": "/src/assets/products/product_1.jpg",
+    "overlayImg": "/src/assets/products/product_1_rbg.png",
+    "title": "AMARADO",
+    "subtitle": "ELEGANTE",
+    "notes": ["Limón siliciado", "Manzana cuero", "Sándalo indio", "Toscano negro"],
+    "code": "10121",
+    "productName": "INEBRIANTE INTENSE",
+    "size": "100 ml",
+    "price": 599,
+    "currency": "Bs",
+    "description": "Intensidad y carácter con fondo amaderado."
+  }
+]
